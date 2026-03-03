@@ -162,26 +162,38 @@
 <!-- Sidebar -->
 <div class="sidebar" id="sidebar">
     <h2>Client</h2>
-    <div class="nav-item">Dashboard</div>
-    <div class="nav-item">My Cart</div>
-    <div class="nav-item">X-Gym Offerings  </div>
-    <div class="nav-item">Training</div>
-    <div class="nav-item">Settings</div> <!-- Add Setting about whatever ya like-->
-    <script src="c:\Users\sin22192234\OneDrive - University College Birmingham\Desktop\New folder\Cart.js"></script>
+    <div class="nav-item" data-panel="panel-cart">Dashboard</div>
+    <div class="nav-item" data-panel="panel-cart">My Cart <span id="cart-badge" style="display:none;background:#ff0033;color:#fff;border-radius:50%;padding:2px 7px;font-size:0.75rem;margin-left:6px">0</span></div>
+    <div class="nav-item" data-panel="panel-trainers">X-Gym Offerings</div>
+    <div class="nav-item" data-panel="panel-workouts">Training</div>
+    <div class="nav-item" data-panel="panel-settings">Settings</div>
+    <div id="logout-btn" class="nav-item" style="margin-top:auto;color:#ff4d4d;cursor:pointer">Logout</div>
 </div>
 
 <!-- Main content -->
 <div class="content" id="content">
-    <h1>Hello,{username} </h1> <!-- {username} is reteived from the backend, add refernces for the backend <script>example.js<a-->
+    <h1 id="client-greeting">Hello, {username}</h1>
     <p>Your personalised training hub. Track progress, manage your membership, and explore new workouts.</p>
 
     <div class="grid">
-        <div class="card"><h3>My Cart</h3><p>Cart.js integrated panel.</p></div>
-        <div class="card"><h3>Workout Plans</h3><p>Your training routines.</p></div>
-        <div class="card"><h3>Membership</h3><p>Manage your subscription.</p></div>
-        <div class="card"><h3>Progress</h3><p>Track lifts & stats.</p></div>
-        <div class="card"><h3>Store</h3><p>Supplements & gear.</p></div>
-        <div class="card"><h3>Settings</h3><p>Profile & preferences.</p></div>
+        <div class="card" id="card-cart"><h3>My Cart</h3><p>View and manage your cart.</p></div>
+        <div class="card" id="card-workouts"><h3>Workout Plans</h3><p>Your training routines.</p></div>
+        <div class="card" id="card-membership"><h3>Membership</h3><p>Manage your subscription.</p></div>
+        <div class="card" id="card-progress"><h3>Progress</h3><p>Track lifts &amp; stats.</p></div>
+        <div class="card" id="card-store"><h3>Store / Trainers</h3><p>Supplements, gear &amp; trainers.</p></div>
+        <div class="card" id="card-settings"><h3>Settings</h3><p>Profile &amp; preferences.</p></div>
+    </div>
+
+    <!-- Hidden content panels (toggled by BackendMain.js) -->
+    <div id="panel-trainers"    class="xgym-panel" style="display:none;margin-top:40px"></div>
+    <div id="panel-workouts"    class="xgym-panel" style="display:none;margin-top:40px"></div>
+    <div id="panel-progress"    class="xgym-panel" style="display:none;margin-top:40px"></div>
+    <div id="panel-meals"       class="xgym-panel" style="display:none;margin-top:40px"></div>
+    <div id="panel-membership"  class="xgym-panel" style="display:none;margin-top:40px"></div>
+    <div id="panel-cart"        class="xgym-panel" style="display:none;margin-top:40px"></div>
+    <div id="panel-settings"    class="xgym-panel" style="display:none;margin-top:40px">
+      <h2 style="color:#ff4d4d">Settings</h2>
+      <p>Profile &amp; preferences coming soon.</p>
     </div>
 </div>
 <!--Rwmove this section and add it entiely to the Main Page(Index)-->
@@ -243,6 +255,13 @@
 
 <!-- GSAP -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<!-- Firebase compat SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<!-- X-Gym backend -->
+<script src="BackendMain.js"></script>
 
 <script>
 /* Particle generator */
