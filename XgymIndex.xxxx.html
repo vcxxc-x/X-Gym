@@ -168,6 +168,76 @@
     <a href="#" class="auth-link">Register</a>
     </div>
 
+<!-- Auth Overlay: login + register forms -->
+<div id="auth-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);
+     backdrop-filter:blur(8px);z-index:100;align-items:center;justify-content:center">
+  <div style="background:rgba(15,15,15,0.97);border:1px solid rgba(255,255,255,0.1);
+              border-radius:18px;padding:40px;max-width:420px;width:90%;
+              box-shadow:0 0 50px rgba(255,0,60,0.3);font-family:'Poppins',sans-serif;color:#fff">
+
+    <!-- Login Form -->
+    <div id="login-form">
+      <h2 style="margin:0 0 22px;color:#ff4d4d;letter-spacing:2px">SIGN IN</h2>
+      <input id="login-email" type="email" placeholder="Email"
+        style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:14px;
+               border-radius:8px;border:1px solid rgba(255,255,255,0.15);
+               background:rgba(255,255,255,0.06);color:#fff;font-family:'Poppins',sans-serif">
+      <input id="login-password" type="password" placeholder="Password"
+        style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:18px;
+               border-radius:8px;border:1px solid rgba(255,255,255,0.15);
+               background:rgba(255,255,255,0.06);color:#fff;font-family:'Poppins',sans-serif">
+      <button id="login-btn"
+        style="width:100%;padding:13px;border:none;border-radius:8px;
+               background:linear-gradient(90deg,#ff0033,#ff5500);color:#fff;
+               font-size:1rem;font-family:'Poppins',sans-serif;cursor:pointer;letter-spacing:1px">
+        Login
+      </button>
+      <p style="text-align:center;margin-top:16px;opacity:0.7;font-size:0.9rem">
+        No account? <a id="show-register-btn" href="#"
+          style="color:#ff4d4d;text-decoration:none">Register</a>
+      </p>
+    </div>
+
+    <!-- Register Form -->
+    <div id="register-form" style="display:none">
+      <h2 style="margin:0 0 22px;color:#ff4d4d;letter-spacing:2px">CREATE ACCOUNT</h2>
+      <input id="register-name" type="text" placeholder="Full Name"
+        style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:14px;
+               border-radius:8px;border:1px solid rgba(255,255,255,0.15);
+               background:rgba(255,255,255,0.06);color:#fff;font-family:'Poppins',sans-serif">
+      <input id="register-email" type="email" placeholder="Email"
+        style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:14px;
+               border-radius:8px;border:1px solid rgba(255,255,255,0.15);
+               background:rgba(255,255,255,0.06);color:#fff;font-family:'Poppins',sans-serif">
+      <input id="register-password" type="password" placeholder="Password"
+        style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:14px;
+               border-radius:8px;border:1px solid rgba(255,255,255,0.15);
+               background:rgba(255,255,255,0.06);color:#fff;font-family:'Poppins',sans-serif">
+      <select id="register-role"
+        style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:18px;
+               border-radius:8px;border:1px solid rgba(255,255,255,0.15);
+               background:rgba(20,20,20,0.9);color:#fff;font-family:'Poppins',sans-serif">
+        <option value="client">Client</option>
+        <option value="trainer">Trainer</option>
+      </select>
+      <button id="register-btn"
+        style="width:100%;padding:13px;border:none;border-radius:8px;
+               background:linear-gradient(90deg,#ff0033,#ff5500);color:#fff;
+               font-size:1rem;font-family:'Poppins',sans-serif;cursor:pointer;letter-spacing:1px">
+        Create Account
+      </button>
+      <p style="text-align:center;margin-top:16px;opacity:0.7;font-size:0.9rem">
+        Already have an account? <a id="show-login-btn" href="#"
+          style="color:#ff4d4d;text-decoration:none">Login</a>
+      </p>
+    </div>
+
+    <!-- Error message -->
+    <p id="auth-error" style="color:#ff4d4d;margin-top:12px;font-size:0.9rem;
+       text-align:center;min-height:1.2em"></p>
+  </div>
+</div>
+
 
 <!-- Particle layers -->
 <canvas id="p1"></canvas>
@@ -204,6 +274,13 @@
 <!-- GSAP -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<!-- Firebase compat SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<!-- X-Gym backend -->
+<script src="BackendMain.js"></script>
 
 <script>
 /* ---------------------------
