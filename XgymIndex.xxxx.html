@@ -1,3 +1,7 @@
+<!-- Updated X-Gym HTML Template with full backend integration(Firebase Auth & RTDB) -->
+ <!-- Update the UI -->
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -167,7 +171,7 @@
     <a href="#" class="auth-link">Login</a>
     <a href="#" class="auth-link">Register</a>
     </div>
-
+Beta 1.0.0
 
 <!-- Particle layers -->
 <canvas id="p1"></canvas>
@@ -188,18 +192,86 @@
         Every rep, every set, every drop of sweat moves you closer to your strongest self.
     </p>
 </section>
-<!--add the links here, also uhhh create sections on the index.html to showcase products by gym
-1>> Configure the webpage to add multiple sections such as Products
-2>> Showcase Facilities
-3>> Showcase Availbale Trainers 
-4>> Contacts
->> Abouts at the bottom -->
+<!-- ============================
+     AUTH OVERLAY (Login / Register)
+     ============================ -->
+<div id="auth-overlay" style="
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,0.75); backdrop-filter:blur(8px);
+  z-index:100; align-items:center; justify-content:center;">
 
-<!--IMPORTANT: 1>>The Cart.cs will be implemented in the Client.HTML, so they can hire trainers and buy availble products
-2>> The app.js file is currently off limits and only surports limited login and register using local browser chches 
-3 Date: 1'st March 2026 
-4>> This is just a template use it wisely BRO-->
+  <div style="
+    background:rgba(15,15,15,0.95); border:1px solid rgba(255,255,255,0.1);
+    border-radius:16px; padding:40px; max-width:420px; width:90%;
+    color:#fff; font-family:'Poppins',sans-serif;
+    box-shadow:0 0 50px rgba(255,0,60,0.3);">
 
+    <!-- Login Form -->
+    <div id="login-form">
+      <h2 style="margin:0 0 24px;color:#ff4d4d;font-size:1.6rem">Login</h2>
+      <input id="login-email" type="email" placeholder="Email"
+        style="width:100%;padding:12px;margin-bottom:14px;border-radius:8px;
+               border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);
+               color:#fff;font-family:Poppins,sans-serif;box-sizing:border-box">
+      <input id="login-password" type="password" placeholder="Password"
+        style="width:100%;padding:12px;margin-bottom:18px;border-radius:8px;
+               border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);
+               color:#fff;font-family:Poppins,sans-serif;box-sizing:border-box">
+      <button id="login-btn" style="
+        width:100%;padding:14px;border:none;border-radius:8px;
+        background:linear-gradient(90deg,#ff0033,#ff5500);color:#fff;
+        font-size:1rem;cursor:pointer;font-family:Poppins,sans-serif">Login</button>
+      <p style="margin-top:16px;font-size:0.9rem;opacity:0.7;text-align:center">
+        Don't have an account?
+        <span id="show-register-btn" style="color:#ff4d4d;cursor:pointer;text-decoration:underline">Register</span>
+      </p>
+    </div>
+
+    <!-- Register Form -->
+    <div id="register-form" style="display:none">
+      <h2 style="margin:0 0 24px;color:#ff4d4d;font-size:1.6rem">Register</h2>
+      <input id="register-name" type="text" placeholder="Full Name"
+        style="width:100%;padding:12px;margin-bottom:14px;border-radius:8px;
+               border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);
+               color:#fff;font-family:Poppins,sans-serif;box-sizing:border-box">
+      <input id="register-email" type="email" placeholder="Email"
+        style="width:100%;padding:12px;margin-bottom:14px;border-radius:8px;
+               border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);
+               color:#fff;font-family:Poppins,sans-serif;box-sizing:border-box">
+      <input id="register-password" type="password" placeholder="Password"
+        style="width:100%;padding:12px;margin-bottom:14px;border-radius:8px;
+               border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);
+               color:#fff;font-family:Poppins,sans-serif;box-sizing:border-box">
+      <select id="register-role" style="
+        width:100%;padding:12px;margin-bottom:18px;border-radius:8px;
+        border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);
+        color:#fff;font-family:Poppins,sans-serif;box-sizing:border-box">
+        <option value="client" style="background:#111">Client</option>
+        <option value="trainer" style="background:#111">Trainer</option>
+      </select>
+      <button id="register-btn" style="
+        width:100%;padding:14px;border:none;border-radius:8px;
+        background:linear-gradient(90deg,#ff0033,#ff5500);color:#fff;
+        font-size:1rem;cursor:pointer;font-family:Poppins,sans-serif">Register</button>
+      <p style="margin-top:16px;font-size:0.9rem;opacity:0.7;text-align:center">
+        Already have an account?
+        <span id="show-login-btn" style="color:#ff4d4d;cursor:pointer;text-decoration:underline">Login</span>
+      </p>
+    </div>
+
+    <!-- Auth error message -->
+    <p id="auth-error" style="color:#ff4d4d;margin-top:12px;font-size:0.9rem;text-align:center"></p>
+  </div>
+</div>
+
+
+<!-- Firebase compat SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+<!-- X-Gym Backend -->
+<script src="BackendMain.js"></script>
 
 <!-- GSAP -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>

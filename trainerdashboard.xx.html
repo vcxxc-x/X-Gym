@@ -1,15 +1,3 @@
-<!-- IMPORTANT: Lets connect on GitHub so i can see code and make changes accordingly-->
-
-
-<!--This is the client DASHBOARD The following functionalities to be implemented:
-1>>> Membership status and UI
-2>>> Trainer profile and retrival of name from the backend
-3>>> Interactive Progress Tracker UI, also should retrive from the backend
-4>>> The cart system (Cart.js) HAS been added (Top Right side ) of the webpage, Buy products or hire trainers ONLY after loggin in, Create the Login/RegisterPage the backend will soon be available
-5>>> Check status and your workouts
-6>>> Optional>> Meal Tracker
-7>>> -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,7 +10,7 @@
         margin: 0;
         background: #030303;
         font-family: 'Poppins', sans-serif;
-        overflow: hidden;
+        overflow-x: hidden;
         color: white;
     }
 
@@ -162,29 +150,53 @@
 <!-- Sidebar -->
 <div class="sidebar" id="sidebar">
     <h2>Trainer</h2>
-    <div class="nav-item">Dashboard</div>
-    <div class="nav-item">My Cart</div>
-    <div class="nav-item">X-Gym Offerings  </div>
-    <div class="nav-item">View Clients</div>
-    <div class="nav-item">Settings</div> <!-- Add Setting about whatever ya like-->
-    <script src="c:\Users\sin22192234\OneDrive - University College Birmingham\Desktop\New folder\Cart.js"></script>
+    <div class="nav-item" id="nav-dashboard">Dashboard</div>
+    <div class="nav-item" data-panel="panel-cart">My Cart <span id="cart-badge" style="display:none;background:#ff0033;color:#fff;border-radius:50%;padding:2px 7px;font-size:0.75rem;margin-left:6px">0</span></div>
+    <div class="nav-item" data-panel="panel-share-code">X-Gym Offerings</div>
+    <div class="nav-item" data-panel="panel-clients">View Clients</div>
+    <div class="nav-item" data-panel="panel-workout-builder">Workout Builder</div>
+    <div class="nav-item" data-panel="panel-meal-planner">Meal Planner</div>
+    <div class="nav-item" data-panel="panel-membership">Membership</div>
+    <div class="nav-item" data-panel="panel-settings">Settings</div>
+    <div id="logout-btn" class="nav-item" style="margin-top:auto;color:#ff4d4d;cursor:pointer">Logout</div>
 </div>
 
 <!-- Main content -->
 <div class="content" id="content">
-    <h1>Hello,{username} </h1> <!-- {username} is reteived from the backend, add refernces for the backend <script>example.js<a-->
-    <p>Your personalised trainer hub. Track progress, manage your membership and Train Atheletes.</p>
+    <h1 id="trainer-greeting">Hello, {username}</h1>
+    <p>Your personalised trainer hub. Track progress, manage your membership and Train Athletes.</p>
 
     <div class="grid">
-        <div class="card"><h3>My Cart</h3><p>Cart.js integrated panel.</p></div>
-        <div class="card"><h3>Workout & Meal Planning for Atheletes</h3><p>Make Routines</p></div>
-        <div class="card"><h3>Membership</h3><p>Manage your subscription.</p></div>
-        <div class="card"><h3>View Client Progress</h3><p>Track lifts & stats.</p></div>
-        <div class="card"><h3>Store</h3><p>Supplements & gear.</p></div>
-        <div class="card"><h3>Settings</h3><p>Profile & preferences.</p></div>
+        <div class="card" id="card-cart"><h3>My Cart</h3><p>View and manage your cart.</p></div>
+        <div class="card" id="card-workout-builder"><h3>Workout &amp; Meal Planning</h3><p>Build routines for athletes.</p></div>
+        <div class="card" id="card-membership"><h3>Membership</h3><p>Manage your subscription.</p></div>
+        <div class="card" id="card-client-progress"><h3>View Client Progress</h3><p>Track lifts &amp; stats.</p></div>
+        <div class="card" id="card-store"><h3>Share Code / Store</h3><p>Supplements &amp; gear.</p></div>
+        <div class="card" id="card-settings"><h3>Settings</h3><p>Profile &amp; preferences.</p></div>
+    </div>
+
+    <!-- Panels populated by BackendMain.js -->
+    <div id="panel-clients"         class="xgym-panel" style="display:none;margin-top:40px"></div>
+    <div id="panel-client-detail"   class="xgym-panel" style="display:none;margin-top:40px"></div>
+    <div id="panel-workout-builder" class="xgym-panel" style="display:none;margin-top:40px"></div>
+    <div id="panel-meal-planner"    class="xgym-panel" style="display:none;margin-top:40px"></div>
+    <div id="panel-membership"      class="xgym-panel" style="display:none;margin-top:40px"></div>
+    <div id="panel-share-code"      class="xgym-panel" style="display:none;margin-top:40px"></div>
+    <div id="panel-cart"            class="xgym-panel" style="display:none;margin-top:40px"></div>
+    <div id="panel-settings"        class="xgym-panel" style="display:none;margin-top:40px">
+      <h2 style="color:#ff4d4d">Settings</h2>
+      <p>Profile &amp; preferences coming soon.</p>
     </div>
 </div>
 
+
+<!-- Firebase compat SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+<!-- X-Gym Backend -->
+<script src="BackendMain.js"></script>
 
 <!-- GSAP -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
